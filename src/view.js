@@ -11,7 +11,9 @@ export function renderCartPage(store) {
   const { products, cart, coupon, user, ui } = store
   const subtotal = computeSubtotal(cart)
   const discount = coupon?.accepted ? coupon.discount : 0
-  const shipping = computeShipping(subtotal)
+  // BUG L7: tampilan menghitung ongkir dengan ambang 100.000 (salah),
+  // sementara fungsi domain benar memakai 150.000.
+  const shipping = subtotal >= 100_000 ? 0 : 20_000
   const total = computeTotal({ subtotal, discount, shipping })
 
   const productButtons = products
@@ -55,7 +57,8 @@ export function renderReceipt(store, paymentResult) {
   const { cart, coupon } = store
   const subtotal = computeSubtotal(cart)
   const discount = coupon?.accepted ? coupon.discount : 0
-  const shipping = computeShipping(subtotal)
+  // BUG L7 juga terbawa di struk
+  const shipping = subtotal >= 100_000 ? 0 : 20_000
   const total = computeTotal({ subtotal, discount, shipping })
   if (!paymentResult.ok) {
     return `<!doctype html>
