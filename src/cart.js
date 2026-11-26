@@ -25,12 +25,7 @@ export function updateQty(cart, product, qty) {
   }
   const existing = cart.find((l) => l.productId === product.id)
   if (!existing) return { ok: false, reason: 'not-in-cart', cart }
-  // ST-03: qty = 0 means remove the line
-  if (qty === 0) {
-    const idx = cart.indexOf(existing)
-    cart.splice(idx, 1)
-    return { ok: true, removed: true, cart }
-  }
+  // BUG L3: qty=0 tidak menghapus baris (harusnya dihapus)
   if (qty > product.stock) {
     return { ok: false, reason: 'exceeds-stock', cart }
   }

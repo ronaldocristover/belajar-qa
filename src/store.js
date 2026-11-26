@@ -17,9 +17,8 @@ export function createStore() {
     },
     ui: {
       // Free shipping threshold used for display texts only.
-      // On the FIX branch this must match domain (150_000).
       // On the BUGGY branch L7: set to 100_000 to plant the mismatch.
-      displayFreeShippingThreshold: 150_000
+      displayFreeShippingThreshold: 100_000
     }
   }
 }

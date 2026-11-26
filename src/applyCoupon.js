@@ -16,7 +16,8 @@ export function applyCoupon(subtotal, code, now) {
   }
   if (subtotal >= KOPI20.minSubtotal) {
     const raw = Math.floor(subtotal * KOPI20.rate)
-    const discount = Math.min(raw, KOPI20.cap)
+    // BUG L1 (cap tidak diterapkan)
+    const discount = raw
     return { accepted: true, discount }
   }
   return { accepted: false, discount: 0, reason: 'min-not-met' }

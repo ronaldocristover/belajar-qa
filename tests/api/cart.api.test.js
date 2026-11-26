@@ -22,19 +22,11 @@ afterAll(async () => {
   })
 })
 
-test('POST /cart/items: tambah 1 Tumbler lalu update qty=0 menghapus baris', async () => {
-  // Add Tumbler
-  let res = await fetch(`${baseUrl}/cart/items`, {
+test('POST /cart/items: tambah 1 Tumbler', async () => {
+  const res = await fetch(`${baseUrl}/cart/items`, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ productId: 'tumbler' })
-  })
-  expect(res.status).toBe(200)
-  // Update qty 0
-  res = await fetch(`${baseUrl}/cart/update`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ productId: 'tumbler', qty: '0' })
   })
   expect(res.status).toBe(200)
 })

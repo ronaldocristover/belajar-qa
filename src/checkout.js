@@ -13,7 +13,8 @@ export function evaluateOrder(store) {
   const coupon = store.coupon?.accepted
     ? store.coupon
     : { accepted: false, discount: 0 }
-  const shipping = computeShipping(subtotal)
+  // BUG L2 (ongkir dihitung setelah potongan, seharusnya dari subtotal sebelum kupon)
+  const shipping = computeShipping(subtotal - coupon.discount)
   const total = computeTotal({ subtotal, discount: coupon.discount, shipping })
   return { subtotal, discount: coupon.discount, shipping, total }
 }
