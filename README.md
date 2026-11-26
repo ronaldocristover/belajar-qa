@@ -1,81 +1,106 @@
 ## Praktikum P2 — Functional Test: Toko Kopi Kampus
 
-Repo starter untuk praktikum Pertemuan 2 (Pemrograman Terapan, Universitas Kristen Maranatha). Mahasiswa mem‑fork repo ini, menulis tes (unit, API, E2E), menemukan defect yang ditanam, boleh memperbaiki (opsional), dan menulis laporan defect. Teks dan nada ramah, berbahasa Indonesia.
+Halo! Ini repo starter untuk praktikum Pertemuan 2 (Pemrograman Terapan, UK Maranatha). Kamu akan:
+- fork repo ini,
+- menulis tes (unit, API, E2E),
+- menemukan dan melaporkan defect,
+- boleh memperbaiki (opsional), tetapi tetap wajib menulis laporan defect.
 
-### Stack
-- Node 22 LTS (>= 22.12.0)
-- Express 5 (ESM)
-- Data di memori
-- Vitest untuk tes unit + API (API: `app.listen(0)` + `fetch` bawaan Node)
-- Playwright Test (hanya `chromium`) untuk E2E — `e2e/`, `webServer` menyalakan `npm run start`, `reuseExistingServer: !process.env.CI`
+Semua instruksi ramah pemula dan berbahasa Indonesia.
 
-### Menyalakan proyek (dokumentasi resmi, 27 Nov 2026)
-```bash
-node -v                  # harap v22.12.0 atau lebih baru
-npm ci                   # atau npm install pada mesin pertama
-npx playwright install   # sebelum menjalankan E2E (Linux: --with-deps jika perlu)
+Jika ingin langsung mulai, buka: PANDUAN-MAHASISWA.md
 
-npx vitest run
-npx playwright test e2e/checkout-ongkir.spec.js --project=chromium
-# lihat peramban:
-npx playwright test e2e/checkout-ongkir.spec.js --project=chromium --headed
-```
+### Prasyarat
+- Node.js 22 LTS (≥ 22.12.0)
+- Git terpasang dan sudah bisa login ke GitHub
+- Akun GitHub aktif
 
-### Cara fork, kloning, commit, push
-1) Di GitHub.com: buka repo starter publik ini, klik Fork → Create fork (ke akun sendiri).  
+### Langkah 1 — Fork dan clone
+1) Buka halaman repo ini di GitHub, klik Fork → Create fork (ke akunmu).  
 2) Kloning fork (bukan repo dosen):
 ```bash
 git clone https://github.com/USERNAME/toko-kopi-kampus-lab-p2.git
 cd toko-kopi-kampus-lab-p2
-git remote -v  # origin harus URL fork sendiri
+git remote -v  # pastikan origin = URL fork sendiri
 ```
-3) Kerjakan tugas di cabang default fork (`main`). Lalu:
+
+### Langkah 2 — Install dan siapkan Playwright
 ```bash
-git add lembar/ src/ tests/ e2e/
-git commit -m "tes: cap kupon KU-02"
-git push -u origin main
+node -v                  # pastikan ≥ v22.12.0
+npm ci                   # install dep
+npx playwright install chromium   # unduh browser Chromium
+# (Linux) Jika ada pustaka sistem yang kurang:
+# npx playwright install --with-deps chromium
 ```
-Kirim **URL fork** lewat LMS / formulir pada tenggat yang diumumkan dosen. PR ke upstream opsional (penanda), **tidak akan di-merge**.
 
-### Aturan & data (ringkas)
-- Katalog:
-  - Tubruk Rp50.000 stok 10
-  - Susu Botol Rp25.000 stok 5
-  - Tumbler Rp80.000 stok 2
-- Kupon `KOPI20`: potongan 20% cap Rp50.000, minimum Rp100.000, berlaku s.d. 31 Des 2026 (zona `Asia/Jakarta`). Satu kupon per pesanan; satu kode sekali per akun.
-- Minimum checkout Rp50.000.
-- Ongkir Rp20.000; gratis jika subtotal (sebelum kupon) ≥ Rp150.000.
-- Stok/kuota berubah hanya setelah pembayaran BERHASIL.
-- Akun semaian: `siswa@kampus.test`.
-
-Detail lengkap ada di `lembar/SPEC.md`.
-
-### Folder penting
-- `src/` — aplikasi Express 5 + domain (keranjang, kupon, harga), halaman dirender server.
-- `src/**/*.test.js` — tes unit.
-- `tests/api/` — tes API (Vitest, `listen(0)` + `fetch`).
-- `e2e/` — tes E2E Playwright (hanya chromium).
-- `lembar/` — template kasus uji, laporan defect, asumsi KU‑06, dan README pengumpulan.
-
-### Perintah Playwright (konfigurasi resmi)
-`playwright.config.js`:
-- `testDir: 'e2e'`
-- `projects: [{ name: 'chromium', ...}]`
-- `webServer: { command: 'npm run start', url: 'http://localhost:3000', reuseExistingServer: !process.env.CI }`
-
-### Reset lab (untuk E2E)
-Jalankan server dengan `LAB_RESET=1` agar endpoint `POST /lab/reset` aktif dan data kembali ke keadaan awal:
+### Langkah 3 — Menyalakan aplikasi dan menjalankan tes
+- Jalankan tes unit + API (Vitest):
 ```bash
-LAB_RESET=1 npm run start
+npx vitest run
 ```
-Tes E2E memanggil endpoint ini di awal (jika aktif).
+- Jalankan tes E2E (Playwright, Chromium):
+```bash
+npx playwright test --project=chromium
+```
+- Menyalakan aplikasi secara manual (opsional, untuk lihat halaman):
+```bash
+npm run start
+# buka http://localhost:3000
+```
+- Reset data untuk E2E (opsional):
+```bash
+LAB_RESET=1 npm run start   # aktifkan endpoint POST /lab/reset
+```
 
-### `.gitignore` & lockfile
-Repo ini mengabaikan `node_modules/`, `coverage/`, `playwright-report/`, `test-results/`, dsb. `package-lock.json` disertakan dan wajib ikut saat dikumpulkan.
+### Aturan & data ringkas (detail di lembar/SPEC.md)
+- Katalog: Tubruk Rp50.000 (stok 10), Susu Botol Rp25.000 (stok 5), Tumbler Rp80.000 (stok 2)
+- Kupon `KOPI20`: 20% cap Rp50.000, minimum Rp100.000, berlaku s.d. 31 Des 2026 (Asia/Jakarta), satu kupon per pesanan, satu kode sekali per akun
+- Minimum checkout Rp50.000
+- Ongkir Rp20.000; gratis jika subtotal (sebelum kupon) ≥ Rp150.000
+- Stok/kuota berubah hanya setelah pembayaran BERHASIL
+- Akun semaian: `siswa@kampus.test`
 
-### Rubrik & pengumpulan
-Lihat `lembar/README-PENGUMPULAN.md` untuk identitas, versi tool (`node -v`, `npx vitest --version`, `npx playwright --version`), cara menjalankan, dan status tes. Yang dikumpulkan: kasus uji, tes unit, satu tes API, satu alur E2E, laporan defect (paling sedikit satu), asumsi KU‑06. Nilai tenggat dilihat dari **aktivitas push** di GitHub fork.
+### Tugas kamu (ringkas)
+- Wajib (dikerjakan di kelas + take‑home):
+  - Turunkan kasus uji dari klausul (pakai template di lembar/TEMPLATE-KASUS-UJI.md)
+  - Tes unit (Vitest) — minimal 3 tes
+  - Satu tes API (Vitest + fetch ke listen(0))
+  - Satu alur E2E Playwright (Chromium)
+  - Laporan defect — minimal 1 (pakai lembar/TEMPLATE-LAPORAN-DEFECT.md)
+  - Tulis asumsi untuk klausul ambigu KU‑06 (lembar/ASUMSI-KU-06.md)
+- Pengayaan (opsional, bonus): regresi setelah perbaikan, masa berlaku kupon, transisi keadaan, cakupan, E2E kedua, menguji asumsi KU‑06
 
-Selamat berburu defect! Tes yang gagal karena aturan benar‑benar dilanggar dapat dinilai tinggi jika laporannya jelas. Jangan menghapus assertion supaya hijau 🙂
+Detail tugas dan rubrik lengkap: lihat PANDUAN-MAHASISWA.md dan lembar/README-PENGUMPULAN.md.
 
-# belajar-qa
+### Cara menulis kasus uji dan laporan
+- Kasus uji: isi ID, jejak klausul, teknik (EP/BVA/tabel keputusan/transisi), prasyarat, langkah & data, hasil yang diharapkan. Template tersedia di lembar/TEMPLATE-KASUS-UJI.md.
+- Laporan defect: isi identitas, lingkungan (versi Node/Vitest/Playwright), langkah reproduksi, hasil diharapkan vs aktual, keparahan, prioritas. Template di lembar/TEMPLATE-LAPORAN-DEFECT.md.
+- Kamu BOLEH memperbaiki bug, tetapi tetap WAJIB menulis laporan defect atas temuan.
+
+### Konvensi commit/push
+- Satu commit, satu maksud: contoh `tes: api checkout ongkir`, `laporan: defect ongkir`
+- Hindari meng‑commit `node_modules/`, `playwright-report/`, `test-results/`, `coverage/` (sudah di .gitignore)
+- Dorong (`push`) berkala ke fork‑mu, jangan menumpuk di menit terakhir
+
+### Pengumpulan & tenggat
+- Kirim **URL fork** (contoh: `https://github.com/USERNAME/toko-kopi-kampus-lab-p2`) lewat LMS/formulir
+- Bukti tenggat dinilai dari **aktivitas push** di GitHub fork (bukan tanggal di dalam commit)
+- PR ke upstream opsional sebagai penanda (tidak akan di‑merge)
+
+### FAQ & kendala umum
+- Vitest menolak Node → pastikan Node ≥ 22.12.0
+- Playwright gagal meluncurkan browser → jalankan `npx playwright install chromium` (Linux: `--with-deps`)
+- Porta 3000 sudah dipakai → matikan proses sebelumnya atau ubah PORT saat start
+- Tes E2E gagal padahal angka kelihatan sama → cek format rupiah/spasi; repo ini memakai formatter deterministik
+- Tes E2E ikut tersapu `vitest run` → sudah dicegah dengan `include`/`exclude` di `vitest.config.js`
+- `git push` ditolak → pastikan kamu meng‑clone FORK sendiri (cek `git remote -v`)
+- Actions di fork tidak jalan → normal, harus diaktifkan manual (opsional)
+
+### Struktur folder
+- `src/` — aplikasi Express + domain (keranjang, kupon, harga), tampilan server‑side
+- `src/**/*.test.js` — tes unit
+- `tests/api/` — tes API (Vitest + fetch + listen(0))
+- `e2e/` — tes Playwright (Chromium)
+- `lembar/` — SPEC dan semua template pengumpulan
+
+Selamat belajar dan selamat berburu defect — tes yang gagal karena aturan benar‑benar dilanggar itu sinyal bernilai, jangan dihapus assertion‑nya 🙂
